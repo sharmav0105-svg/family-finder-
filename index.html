@@ -15,7 +15,34 @@
     <button onclick="getLocation()">Share My Location</button>
     <div id="status"></div>
     <div id="out"></div>
+<script src="https://www.gstatic.com/firebasejs/8.6.1/firebase-app.js"></script>
+<script
+ src="https://www.gstatic.com/firebasejs/8.6.1/firebase-database.js"></script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
 
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyDz12OUa4yZlNevCbkcsLx-Jb2hP4Ot-9Y",
+    authDomain: "family-locator-93c7b.firebaseapp.com",
+    databaseURL: "https://family-locator-93c7b-default-rtdb.firebaseio.com",
+    projectId: "family-locator-93c7b",
+    storageBucket: "family-locator-93c7b.firebasestorage.app",
+    messagingSenderId: "240572024521",
+    appId: "1:240572024521:web:53a7ca9fd93f0fcb386f18",
+    measurementId: "G-6EZXKXR55L"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+    
     <script>
         function getLocation() {
             const status = document.getElementById('status');
