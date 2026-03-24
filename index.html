@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Family Finder</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 20px; }
+        #status { margin: 20px; color: green; font-weight: bold; }
+        button { padding: 15px 30px; font-size: 18px; cursor: pointer; border-radius: 10px; border: none; background: #007bff; color: white; }
+    </style>
+</head>
+<body>
+    <h1>Family Finder</h1>
+    <p>Press the button to start sharing your location.</p>
+    <button onclick="getLocation()">Share My Location</button>
+    <div id="status"></div>
+    <div id="out"></div>
+
+    <script>
+        function getLocation() {
+            const status = document.getElementById('status');
+            const out = document.getElementById('out');
+            if (!navigator.geolocation) {
+                status.textContent = "Geolocation not supported";
+            } else {
+                status.textContent = "Locating...";
+                navigator.geolocation.watchPosition(success, error);
+            }
+  }
+
+        function success(position) {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            document.getElementById('status').textContent = "Tracking Active";
+            document.getElementById('out').innerHTML = `Lat: ${lat}<br>Long: ${lng}`;
+            // This is where we will later add code to send data to your other phones
+        }
+
+        function error() {
+            document.getElementById('status').textContent = "Unable to retrieve location. Please enable GPS.";
+        }
+    </script>
+</body>
+</html>
